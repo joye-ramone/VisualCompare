@@ -232,9 +232,6 @@
    {$AsmMode Intel}
   {$endif}
   {$packset 1}
-  {$ifdef CPUAARCH64}
-   {$modeswitch nestedprocvars}
-  {$endif}
 {$else}
   {$ifdef bDelphiXE}
    {$ifdef b64}

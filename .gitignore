@@ -1,8 +1,7 @@
-# Build output (build-x64-fpc.sh, build-arm64.sh, bld.bat, fpc.cfg, VisComp.dproj)
+# Build output (build-x64-fpc.sh, bld.bat, fpc.cfg, VisComp.dproj)
 /Bin/
 /Bin3/
 /Bin3x64/
-/Bin3ARM64/
 /Bin_64/
 /Units/
 /Units64/

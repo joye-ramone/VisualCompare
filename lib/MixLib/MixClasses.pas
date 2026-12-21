@@ -2224,7 +2224,7 @@ interface
  { TBits                                                                       }
  {-----------------------------------------------------------------------------}
 
- {$if defined(CPUAARCH64) or defined(FPC)}
+ {$if defined(FPC)}
   procedure _SetBit(ABits :Pointer; ABitIdx :TIntPtr);
   var
     vWord :PCardinal;

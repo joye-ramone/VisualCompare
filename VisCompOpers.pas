@@ -160,7 +160,7 @@ interface
 
     function LocClearFolder(const AName :TString) :Boolean;
 
-      function LocDeleteItem(const aPath :TString; const aSRec :TWin32FindData) :Boolean; {$ifdef CPUAARCH64}stdcall;{$endif}
+      function LocDeleteItem(const aPath :TString; const aSRec :TWin32FindData) :Boolean;
       var
         vName :TString;
       begin
@@ -176,7 +176,7 @@ interface
 
     begin
       try
-        WinEnumFilesEx(AName, '*.*', faEnumFiles, [efoRecursive, efoIncludeDir, efoFilesFirst], {$ifdef CPUAARCH64}LocDeleteItem{$else}LocalAddr(@LocDeleteItem){$endif});
+        WinEnumFilesEx(AName, '*.*', faEnumFiles, [efoRecursive, efoIncludeDir, efoFilesFirst], LocalAddr(@LocDeleteItem));
       except
         on E :EAbort do
           Result := False;
@@ -330,7 +330,7 @@ interface
 
     function LocClearFolder(const AName :TString) :Boolean;
 
-      function LocDeleteItem(const aPath :TString; const aSRec :TWin32FindData) :Boolean; {$ifdef CPUAARCH64}stdcall;{$endif}
+      function LocDeleteItem(const aPath :TString; const aSRec :TWin32FindData) :Boolean;
       var
         vName :TString;
       begin
@@ -346,7 +346,7 @@ interface
 
     begin
       try
-        WinEnumFilesEx(AName, '*.*', faEnumFiles, [efoRecursive, efoIncludeDir, efoFilesFirst], {$ifdef CPUAARCH64}LocDeleteItem{$else}LocalAddr(@LocDeleteItem){$endif});
+        WinEnumFilesEx(AName, '*.*', faEnumFiles, [efoRecursive, efoIncludeDir, efoFilesFirst], LocalAddr(@LocDeleteItem));
       except
         on E :EAbort do
           Result := False;
@@ -509,7 +509,7 @@ interface
 
     function LocClearFolder(const AName :TString) :Boolean;
 
-      function LocDeleteItem(const aPath :TString; const aSRec :TWin32FindData) :Boolean; {$ifdef CPUAARCH64}stdcall;{$endif}
+      function LocDeleteItem(const aPath :TString; const aSRec :TWin32FindData) :Boolean;
       var
         vName :TString;
       begin
@@ -525,7 +525,7 @@ interface
 
     begin
       try
-        WinEnumFilesEx(AName, '*.*', faEnumFiles, [efoRecursive, efoIncludeDir, efoFilesFirst], {$ifdef CPUAARCH64}LocDeleteItem{$else}LocalAddr(@LocDeleteItem){$endif});
+        WinEnumFilesEx(AName, '*.*', faEnumFiles, [efoRecursive, efoIncludeDir, efoFilesFirst], LocalAddr(@LocDeleteItem));
         Result := True;
       except
         on E :EAbort do

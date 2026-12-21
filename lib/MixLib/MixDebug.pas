@@ -21,7 +21,7 @@ interface
   procedure NOP;
   procedure DEB; deprecated;
 
- {$if defined(bStackX64) or defined(CPUAARCH64)}
+ {$if defined(bStackX64)}
   function CaptureStackBackTrace(FramesToSkip :TUns32{ULONG}; FramesToCapture :TUns32{ULONG}; BackTrace :Pointer; BackTraceHash :PUns32{PULONG}) :Word{USHORT}; stdcall;
   function ReturnAddr :Pointer; overload;
   function ReturnAddr2 :Pointer;
@@ -136,7 +136,7 @@ interface
 
  {-----------------------------------------------------------------------------}
 
- {$if defined(bStackX64) or defined(CPUAARCH64)}
+ {$if defined(bStackX64)}
   function CaptureStackBackTrace; external 'kernel32.dll' name 'RtlCaptureStackBackTrace';
 
 
@@ -281,7 +281,7 @@ interface
 
   procedure SetReturnAddr;
   begin
-   {$if defined(bStackX64) or defined(CPUAARCH64)}
+   {$if defined(bStackX64)}
     if GetAllocAddr = nil then
       SetAllocAddr( ReturnAddr(2) );
    {$else}
@@ -300,7 +300,7 @@ interface
 
   procedure SetReturnAddrNewInstance;
   begin
-   {$if defined(bStackX64) or defined(CPUAARCH64)}
+   {$if defined(bStackX64)}
     if GetAllocAddr = nil then
       SetAllocAddr( ReturnAddr(4) );
    {$else}
@@ -331,7 +331,7 @@ interface
 
 
   procedure TraceCallstack(AAddr :Pointer);
- {$if defined(bStackX64) or defined(CPUAARCH64)}
+ {$if defined(bStackX64)}
   const
     { Windows Server 2003 and Windows XP:  The sum of the FramesToSkip and FramesToCapture parameters must be less than 63. }
     { http://msdn.microsoft.com/en-us/library/windows/desktop/bb204633%28v=vs.85%29.aspx }
