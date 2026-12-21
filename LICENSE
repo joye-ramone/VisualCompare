@@ -1,0 +1,36 @@
+VisualCompare
+Copyright (c) 2009-2018 Max Rusov
+Changes since 2026 by joye-ramone and Sim-md, under the same license.
+
+The source header of VisComp.dpr gives the license as WTFPL:
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+                    Version 2, December 2004
+
+ Copyright (C) 2004 Sam Hocevar <sam@hocevar.net>
+
+ Everyone is permitted to copy and distribute verbatim or modified
+ copies of this license document, and changing it is allowed as long
+ as the name is changed.
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. You just DO WHAT THE FUCK YOU WANT TO.
+
+
+Files in lib/ with their own notices
+------------------------------------
+
+lib/ holds copies of shared units from Max Rusov's far-plugins
+(https://github.com/MaxRusov/far-plugins). Where a file carries its own
+copyright or license notice, that notice applies to that file and is kept
+unchanged:
+
+- lib/FarAPI/Plugin3.pas, PluginW.pas, FarKeysW.pas, FarColor.pas: Pascal
+  translation of Far Manager's plugin API headers,
+  Copyright (c) 1996 Eugene Roshal, Copyright (c) 2000 Far Group,
+  under the BSD-style license reproduced in each file.
+- lib/MixLib/Win/*.pas: Win32 API interface units from the Borland Delphi
+  run-time library (Copyright (c) 1985-1999 Microsoft Corporation,
+  translator Inprise Corporation), adapted by Max Rusov.
