@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (joye-ramone)
+## 1.19 (2026-12-22, joye-ramone)
 
-The DLL still reports version 1.18. Commit ids are this repository's; the ids in brackets are the
+The first version after Max Rusov's 1.18. Commit ids are this repository's; the ids in brackets are the
 same commits before they were moved here from a fork of
 [MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins).
 
