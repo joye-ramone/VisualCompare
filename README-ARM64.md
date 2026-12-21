@@ -10,13 +10,13 @@ Run the script from a POSIX shell, for example WSL.
 FPC=/path/to/ppcrossa64 \
 FPC_ARM64_UNITS=/path/to/units/aarch64-win64 \
 WINDRES=/path/to/aarch64-w64-mingw32-windres \
-sh VisualCompare/build-arm64.sh
+sh build-arm64.sh
 ```
 
-The script generates `VisualCompare/VisCompW.res` for Far 3 ARM64 and writes
+The script generates `VisCompW.res` for Far 3 ARM64 and writes
 `VisComp.dll` to `Bin3ARM64/VisComp`. An optional first argument selects a
 different output directory. Relative output paths are resolved from
-`VisualCompare`.
+the repository root.
 
-Copy `VisComp.dll` and the language and help files from `VisualCompare/Doc`
+Copy `VisComp.dll` and the language and help files from `Doc`
 to a plugin directory under the ARM64 Far Manager installation.

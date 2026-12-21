@@ -1,5 +1,0 @@
-type
-  TMessages = (
-	strLang,
-	strTitle
-  );
