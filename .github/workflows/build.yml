@@ -18,7 +18,7 @@ permissions:
 env:
   FPC_URL: https://downloads.sourceforge.net/project/freepascal/Win32/3.2.2/fpc-3.2.2.win32.and.win64.exe
   FPC_SHA256: 8c255390544b051388b577eb61c6191a04883264afe0e3369b3600a56daf7bde
-  FPCDIR: C:\FPC\3.2.2
+  FPC_INSTALL_DIR: C:\FPC\3.2.2   # build-x64-fpc.sh finds it there (its FPCDIR default, /c/FPC/3.2.2)
 
 jobs:
   build:
@@ -40,8 +40,8 @@ jobs:
           curl.exe -s -L -m 600 -o "$env:RUNNER_TEMP\fpc.exe" $env:FPC_URL
           $hash = (Get-FileHash "$env:RUNNER_TEMP\fpc.exe" -Algorithm SHA256).Hash
           if ($hash -ne $env:FPC_SHA256) { throw "Free Pascal installer: SHA-256 $hash, expected $env:FPC_SHA256" }
-          Start-Process "$env:RUNNER_TEMP\fpc.exe" -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$env:FPCDIR"
-          if (-not (Test-Path "$env:FPCDIR\bin\i386-win32\ppcrossx64.exe")) { throw 'ppcrossx64.exe is missing after the install' }
+          Start-Process "$env:RUNNER_TEMP\fpc.exe" -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$env:FPC_INSTALL_DIR"
+          if (-not (Test-Path "$env:FPC_INSTALL_DIR\bin\i386-win32\ppcrossx64.exe")) { throw 'ppcrossx64.exe is missing after the install' }
 
       - name: Build
         shell: bash
