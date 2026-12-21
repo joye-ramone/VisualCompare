@@ -27,16 +27,18 @@ code.google.com/p/far-plugins). His last version is 1.18 (2018-02-18); the plugi
 updated by its author since.
 
 This repository is a maintained continuation by [joye-ramone](https://github.com/joye-ramone).
-It was split out of the fork [joye-ramone/far-plugins](https://github.com/joye-ramone/far-plugins)
-(branch `fork`) with the history of the `VisualCompare` folder kept, including
-[Sim-md](https://github.com/Sim-md/far-plugins)'s Windows ARM64 port. See [CHANGELOG.md](CHANGELOG.md)
-for Max Rusov's versions and for the changes made since.
+It keeps the history of the `VisualCompare` folder of
+[MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins), followed by Sim-md's Windows ARM64
+port ([Sim-md/far-plugins](https://github.com/Sim-md/far-plugins), branch `visualcompare-arm64`)
+and the changes made here. See [CHANGELOG.md](CHANGELOG.md) for Max Rusov's versions and for the
+changes since.
 
 ## Building
 
 The plugin is written in Object Pascal. Everything it compiles from is in this repository: its own
 units at the top level, and Max Rusov's shared units in [`lib/`](lib) (MixLib, FarLib, and FarAPI,
-the Pascal translation of Far's plugin API), copied from far-plugins.
+the Pascal translation of Far's plugin API), copied from
+[MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins) with Sim-md's ARM64 changes.
 
 ### Far 3 x64 with Free Pascal (tested)
 

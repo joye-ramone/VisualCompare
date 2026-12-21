@@ -2,9 +2,9 @@
 
 ## Unreleased (joye-ramone)
 
-The DLL still reports version 1.18. Commit ids are this repository's; the same commits in
-[joye-ramone/far-plugins](https://github.com/joye-ramone/far-plugins) (branch `fork`) are given in
-brackets.
+The DLL still reports version 1.18. Commit ids are this repository's; the ids in brackets are the
+same commits before they were moved here from a fork of
+[MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins).
 
 ### Added
 
@@ -41,7 +41,7 @@ brackets.
 
 ### Repository
 
-- 2026-12: moved out of far-plugins into this repository. The history of the `VisualCompare`
+- 2026-12: moved out of a far-plugins fork into this repository. The history of the `VisualCompare`
   folder is kept; the shared units it needs (MixLib, FarLib, FarAPI) were copied into `lib/`, and
   the build scripts point there. Removed the scripts that only worked inside far-plugins
   (`bldver.bat`, `LngMake.bat` with `Lang.templ`/`Lang.inc`); `bld.bat` no longer needs
@@ -50,7 +50,7 @@ brackets.
 ## Windows ARM64 port (Sim-md, 2026-11-07)
 
 From [Sim-md/far-plugins](https://github.com/Sim-md/far-plugins), branch `visualcompare-arm64`
-(02f43b2 [7f050be], plus MixLib changes in far-plugins 06834a2, included in `lib/`):
+(02f43b2 [7f050be], plus Sim-md's MixLib changes 06834a2, included in `lib/`):
 
 - Build for Far 3 on Windows ARM64 with Free Pascal: `build-arm64.sh`, `README-ARM64.md`.
 - The callback that deletes folder contents (`LocDeleteItem` in `VisCompOpers.pas`) now returns
