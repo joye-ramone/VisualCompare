@@ -39,8 +39,15 @@ same commits before they were moved here from a fork of
     limit, the rest of the line is shown as different.
   - Files of 512 MB and more are always compared as bytes.
 
+### Removed
+
+- The Windows ARM64 build (`build-arm64.sh`, `README-ARM64.md`) and the ARM64 code paths in the
+  plugin and in `lib/` (2026-12-22). Only Far 3 x64 is built; the x64 DLL is byte-identical.
+
 ### Repository
 
+- GitHub Actions builds the x64 DLL on every push and publishes a release for a version tag
+  (2026-12-22).
 - 2026-12: moved out of a far-plugins fork into this repository. The history of the `VisualCompare`
   folder is kept; the shared units it needs (MixLib, FarLib, FarAPI) were copied into `lib/`, and
   the build scripts point there. Removed the scripts that only worked inside far-plugins

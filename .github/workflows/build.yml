@@ -1,0 +1,96 @@
+# Builds VisComp.dll for Far 3 x64 with Free Pascal 3.2.2 (build-x64-fpc.sh) and packs it with
+# its language and help files as VisualCompare.<version>.x64.zip.
+# A tag v<version> (1.<Build> from Build.h, e.g. v1.19) also publishes a GitHub release; its notes
+# are that version's section of CHANGELOG.md ("## 1.19 ...").
+# Run by hand (Actions > Build > Run workflow) to get the zip as an artifact only.
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FPC_URL: https://downloads.sourceforge.net/project/freepascal/Win32/3.2.2/fpc-3.2.2.win32.and.win64.exe
+  FPC_SHA256: 8c255390544b051388b577eb61c6191a04883264afe0e3369b3600a56daf7bde
+  FPCDIR: C:\FPC\3.2.2
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Cache Free Pascal
+        id: fpc-cache
+        uses: actions/cache@v6
+        with:
+          path: C:\FPC\3.2.2
+          key: fpc-3.2.2-win32-and-win64
+
+      - name: Install Free Pascal 3.2.2 (win32 + x86_64-win64 cross compiler)
+        if: steps.fpc-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          curl.exe -s -L -m 600 -o "$env:RUNNER_TEMP\fpc.exe" $env:FPC_URL
+          $hash = (Get-FileHash "$env:RUNNER_TEMP\fpc.exe" -Algorithm SHA256).Hash
+          if ($hash -ne $env:FPC_SHA256) { throw "Free Pascal installer: SHA-256 $hash, expected $env:FPC_SHA256" }
+          Start-Process "$env:RUNNER_TEMP\fpc.exe" -Wait -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/DIR=$env:FPCDIR"
+          if (-not (Test-Path "$env:FPCDIR\bin\i386-win32\ppcrossx64.exe")) { throw 'ppcrossx64.exe is missing after the install' }
+
+      - name: Build
+        shell: bash
+        run: sh build-x64-fpc.sh out/VisComp
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          $build = [regex]::Match((Get-Content Build.h -Raw), '#define Build (\d+)').Groups[1].Value
+          $ver = "1.$build"
+          if ('${{ github.ref_type }}' -eq 'tag' -and '${{ github.ref_name }}' -ne "v$ver") {
+            throw "Tag ${{ github.ref_name }} does not match Build.h (v$ver)"
+          }
+          $dllver = (Get-Item out/VisComp/VisComp.dll).VersionInfo.FileVersion
+          if ($dllver -ne $ver) { throw "VisComp.dll reports $dllver, Build.h says $ver" }
+          New-Item -ItemType Directory dist | Out-Null
+          Compress-Archive (Get-ChildItem out/VisComp -File).FullName "dist/VisualCompare.$ver.x64.zip"
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VisualCompare-x64
+          path: dist/*
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: VisualCompare-x64
+          path: dist
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $ver = $tag.Substring(1)
+          # notes: the "## <version>" section of CHANGELOG.md, up to the next "## " heading
+          $notes, $in = @(), $false
+          foreach ($line in Get-Content CHANGELOG.md -Encoding utf8) {
+            if ($line -match '^## ') { if ($in) { break }; $in = $line -match "^## $([regex]::Escape($ver))\b"; continue }
+            if ($in) { $notes += $line }
+          }
+          if (-not $notes) { throw "CHANGELOG.md has no section '## $ver'" }
+          $notes | Set-Content -Encoding utf8 notes.md
+          gh release create $tag --title "VisualCompare $ver" --notes-file notes.md (Get-ChildItem dist/*.zip).FullName

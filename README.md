@@ -38,7 +38,8 @@ changes since.
 The plugin is written in Object Pascal. Everything it compiles from is in this repository: its own
 units at the top level, and Max Rusov's shared units in [`lib/`](lib) (MixLib, FarLib, and FarAPI,
 the Pascal translation of Far's plugin API), copied from
-[MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins) with Sim-md's ARM64 changes.
+[MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins) with Sim-md's changes (minus his
+ARM64 code: only Far 3 x64 is built here).
 
 ### Far 3 x64 with Free Pascal (tested)
 
@@ -55,10 +56,14 @@ Set `FPCDIR` if Free Pascal is somewhere else than `C:\FPC\3.2.2`. The script co
 resources with the `windres` that comes with Free Pascal and copies the `.lng`, `.hlf`, `History.txt`
 and `file_id.diz` files next to `VisComp.dll`.
 
-### Windows ARM64 with Free Pascal
+### On GitHub
 
-See [README-ARM64.md](README-ARM64.md) (`build-arm64.sh`; needs an AArch64 Free Pascal and an
-ARM64 `windres`). Not tested in this repository.
+[`.github/workflows/build.yml`](.github/workflows/build.yml) runs the same script on every push:
+it installs Free Pascal 3.2.2 (the official installer, its SHA-256 checked, cached between runs) and
+packs `VisualCompare.<version>.x64.zip`. A tag `v<version>` publishes it as a release: the version
+is `1.` + `Build` in `Build.h` (the tag must match), and the release notes are that version's
+section of [CHANGELOG.md](CHANGELOG.md). To release: set `Build` in `Build.h`, rename
+"Unreleased" in the changelog to the version, commit, then tag and push the tag.
 
 ### Delphi
 
