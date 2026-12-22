@@ -21,19 +21,7 @@ uses
   MixDebug;
 
 
-{$ifdef FPC}
-
- {$I FPC\MixErrors.inc}
-
-{$else}
-
- {$ifdef bDelphi16}
-  {$I BDXE\MixErrors.inc}
- {$else}
-  {$I BD5\MixErrors.inc}
- {$endif}
-
-{$endif FPC}
+{$I FPC\MixErrors.inc}
 
 
 

@@ -1,2 +1,2 @@
-# Build scripts run under sh: keep LF even with core.autocrlf=true.
-*.sh text eol=lf
+# cmd scripts need CRLF line endings, whatever core.autocrlf says.
+*.cmd text eol=crlf

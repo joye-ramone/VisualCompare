@@ -50,11 +50,7 @@ exports
  {$endif bIntegrationAPI}
   CompareFiles;
   
- {$ifdef bUnicodeFar}
-  {$R VisCompW.res}   
- {$else}
-  {$R VisCompA.res}
- {$endif bUnicodeFar}
+ {$R VisCompW.res}
 
 
 begin

@@ -1,18 +1,4 @@
-# Build output (build-x64-fpc.sh, bld.bat, fpc.cfg, VisComp.dproj)
-/Bin/
-/Bin3/
+# Build output (build.cmd)
 /Bin3x64/
-/Bin_64/
-/Units/
-/Units64/
-/xUnits/
-# Resources are compiled from VisCompW.rc / VisCompA.rc by the build
+# The resource file is compiled from VisCompW.rc by the build
 *.res
-# Delphi IDE files
-*.dsk
-*.local
-*.stat
-*.tvsconfig
-*.identcache
-*.~*
-__history/

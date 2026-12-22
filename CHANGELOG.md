@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+
+- The POSIX shell from the build: `build-x64-fpc.sh` is replaced by `build.cmd`, which needs only
+  Free Pascal (2026-12-22). The DLL it builds is byte-identical.
+- The Delphi build and other leftovers nothing builds with any more: `bld.bat`,
+  `DCC32.CFG`/`DCC64.CFG`, `VisComp.dproj`, the old `fpc.cfg`, `VisCompA.rc` (the resource of the
+  ANSI Far 1.x/2 plugin) and the Delphi-only `lib/MixLib/BD5` and `BDXE` includes (2026-12-22).
+
 ## 1.19 (2026-12-22, joye-ramone)
 
 The first version after Max Rusov's 1.18. Commit ids are this repository's; the ids in brackets are the

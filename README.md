@@ -33,23 +33,50 @@ port ([Sim-md/far-plugins](https://github.com/Sim-md/far-plugins), branch `visua
 and the changes made here. See [CHANGELOG.md](CHANGELOG.md) for Max Rusov's versions and for the
 changes since.
 
+## Main changes since Max Rusov's 1.18
+
+New:
+
+- **Archives and plugin panels**: folders and files inside archives, disk images and other plugins'
+  panels can be compared (tested with ArcLite: zip, 7z; Observer: ISO, MSI). Files are extracted to
+  a temporary folder, up to a size set in the options (10 MB by default).
+- **Merging in the text window**: Alt-Right/Alt-Left copy the current change to the other file,
+  Ctrl-Z undoes, Ctrl-S saves; each file keeps its encoding and line endings.
+- **Copying in the folder list**: Alt-Right/Alt-Left/F5 copy the marked files and folders to the
+  other side.
+- **Backups**: a file is never replaced without keeping its old version as `name.bak1`,
+  `name.bak2`, ...
+
+Fixed:
+
+- Ctrl+PgDn (go to the file in the other panel) failed in Far 3 with "Error parsing macro".
+- UTF-8 files without a BOM were read in the ANSI code page.
+- "Compare as text" called files that differ the same when a zero byte was only in the second one.
+- Very long lines (minified files) took a long time to compare.
+- Deleting a folder's contents could stop early (Sim-md).
+
+Faster: identical files compared as text are checked byte by byte first, several times faster.
+
+Build: Free Pascal 3.2.2 with a plain `build.cmd`, no Delphi; built and released by GitHub Actions
+(Far 3 x64 only).
+
 ## Building
 
 The plugin is written in Object Pascal. Everything it compiles from is in this repository: its own
 units at the top level, and Max Rusov's shared units in [`lib/`](lib) (MixLib, FarLib, and FarAPI,
 the Pascal translation of Far's plugin API), copied from
 [MaxRusov/far-plugins](https://github.com/MaxRusov/far-plugins) with Sim-md's changes (minus his
-ARM64 code: only Far 3 x64 is built here).
+ARM64 code: only Far 3 x64 is built here). The `{$ifdef bDelphi...}` branches in those units are
+kept as they were; the Delphi build files are not.
 
-### Far 3 x64 with Free Pascal (tested)
+### Far 3 x64 with Free Pascal
 
-Needs [Free Pascal](https://www.freepascal.org/) 3.2.2 for Windows with the x86_64-win64 cross
-compiler (`winget install FreePascal.FreePascalCompiler` installs it to `C:\FPC\3.2.2`) and a POSIX
-shell such as Git Bash.
+Needs only [Free Pascal](https://www.freepascal.org/) 3.2.2 for Windows with the x86_64-win64 cross
+compiler (`winget install FreePascal.FreePascalCompiler` installs it to `C:\FPC\3.2.2`).
 
-```sh
-sh build-x64-fpc.sh            # output in Bin3x64/VisComp
-sh build-x64-fpc.sh some/dir   # or another folder
+```bat
+build.cmd              rem output in Bin3x64\VisComp
+build.cmd some\dir     rem or another folder
 ```
 
 Set `FPCDIR` if Free Pascal is somewhere else than `C:\FPC\3.2.2`. The script compiles the
@@ -65,15 +92,10 @@ is `1.` + `Build` in `Build.h` (the tag must match), and the release notes are t
 section of [CHANGELOG.md](CHANGELOG.md). To release: set `Build` in `Build.h`, rename
 "Unreleased" in the changelog to the version, commit, then tag and push the tag.
 
-### Delphi
-
-`bld.bat` (`bld.bat` for 32-bit, `bld.bat 64` for 64-bit), `DCC32.CFG`/`DCC64.CFG` and
-`VisComp.dproj` are Max Rusov's original Delphi build, with the paths changed to `lib/`. Not
-tested since the move: there is no Delphi here.
-
 ## Installing
 
-Copy `VisComp.dll` and the files next to it (`VisCompEng.lng`, `VisCompRus.lng`, `VisComp.hlf`)
+Download `VisualCompare.<version>.x64.zip` from the
+[releases](https://github.com/joye-ramone/VisualCompare/releases), or build it. Copy `VisComp.dll` and the files next to it (`VisCompEng.lng`, `VisCompRus.lng`, `VisComp.hlf`)
 into a folder under Far's `Plugins` folder, for example `Plugins\VisualCompare`, and restart Far.
 The `.lng` files must come from the same build as the DLL: messages are found by their position.
 

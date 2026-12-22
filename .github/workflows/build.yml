@@ -1,4 +1,4 @@
-# Builds VisComp.dll for Far 3 x64 with Free Pascal 3.2.2 (build-x64-fpc.sh) and packs it with
+# Builds VisComp.dll for Far 3 x64 with Free Pascal 3.2.2 (build.cmd) and packs it with
 # its language and help files as VisualCompare.<version>.x64.zip.
 # A tag v<version> (1.<Build> from Build.h, e.g. v1.19) also publishes a GitHub release; its notes
 # are that version's section of CHANGELOG.md ("## 1.19 ...").
@@ -18,7 +18,7 @@ permissions:
 env:
   FPC_URL: https://downloads.sourceforge.net/project/freepascal/Win32/3.2.2/fpc-3.2.2.win32.and.win64.exe
   FPC_SHA256: 8c255390544b051388b577eb61c6191a04883264afe0e3369b3600a56daf7bde
-  FPC_INSTALL_DIR: C:\FPC\3.2.2   # build-x64-fpc.sh finds it there (its FPCDIR default, /c/FPC/3.2.2)
+  FPC_INSTALL_DIR: C:\FPC\3.2.2   # where build.cmd looks by default
 
 jobs:
   build:
@@ -44,8 +44,8 @@ jobs:
           if (-not (Test-Path "$env:FPC_INSTALL_DIR\bin\i386-win32\ppcrossx64.exe")) { throw 'ppcrossx64.exe is missing after the install' }
 
       - name: Build
-        shell: bash
-        run: sh build-x64-fpc.sh out/VisComp
+        shell: cmd
+        run: build.cmd out\VisComp
 
       - name: Pack
         shell: pwsh
