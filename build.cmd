@@ -12,6 +12,8 @@ if not exist "%FPCBIN%\ppcrossx64.exe" (
   echo build.cmd: %FPCBIN%\ppcrossx64.exe not found; install Free Pascal 3.2.2 or set FPCDIR 1>&2
   exit /b 1
 )
+rem windres preprocesses with FPC's own gcc -E, which finds cpp.exe on PATH: FPC's goes first.
+set "PATH=%FPCBIN%;%PATH%"
 set "OUT=%~1"
 if not defined OUT set "OUT=Bin3x64\VisComp"
 if not exist "%OUT%\units" md "%OUT%\units" || exit /b 1
